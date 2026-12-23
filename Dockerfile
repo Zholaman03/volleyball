@@ -29,7 +29,9 @@ RUN mkdir -p storage/logs storage/framework/cache/data storage/framework/session
     && su-exec www-data php artisan package:discover --ansi
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint
 COPY docker/backup.sh /usr/local/bin/backup
-RUN chmod +x /usr/local/bin/entrypoint /usr/local/bin/backup
+# Windows-та жол соңы CRLF болса, shebang істемейді: CR белгілерін тазалаймыз
+RUN sed -i 's/\r$//' /usr/local/bin/entrypoint /usr/local/bin/backup \
+    && chmod +x /usr/local/bin/entrypoint /usr/local/bin/backup
 
 ENV APP_ENV=production \
     APP_DEBUG=false \
