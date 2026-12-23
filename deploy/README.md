@@ -39,7 +39,7 @@ sudo DOMAIN=sizdin-domen.kz bash /tmp/vb/deploy/setup.sh
 | `BRANCH` | қай бұтақты қою керек | `main` |
 | `TIMEZONE` | ойындар өтетін жердің уақыт белдеуі | `Asia/Almaty` (Бішкек үшін `Asia/Bishkek`) |
 
-Скрипт істейтіні: пакеттерді орнатады (Nginx, PHP 8.3, Composer, Node, Certbot), желіаралық қалқанды қосады (SSH және 80/443 ғана), кодты `/var/www/volleyball` қалтасына клондайды, `api/.env` жасайды, Nginx баптайды, миграцияны жүргізеді, frontend-ті жинайды, күнделікті көшірмені қосады.
+Скрипт істейтіні: пакеттерді орнатады (Nginx, PHP 8.4, Composer, Node, Certbot), желіаралық қалқанды қосады (SSH және 80/443 ғана), кодты `/var/www/volleyball` қалтасына клондайды, `api/.env` жасайды, Nginx баптайды, миграцияны жүргізеді, frontend-ті жинайды, күнделікті көшірмені қосады.
 
 > `BRANCH` әдепкі `main` болғандықтан, алдымен өзгерістер `main`-ге қосылған болуы керек (төменде 8-бөлімді қараңыз). Қосылмаса: `sudo BRANCH=feature/responsive-design DOMAIN=... bash /tmp/vb/deploy/setup.sh`.
 
@@ -86,10 +86,10 @@ scp "root@СЕРВЕР_IP:/var/lib/volleyball/backups/database-*.sqlite.gz" ./ba
 Қалпына келтіру:
 
 ```bash
-sudo systemctl stop php8.3-fpm
+sudo systemctl stop php8.4-fpm
 gunzip -c /var/lib/volleyball/backups/database-ДАТА.sqlite.gz | sudo tee /var/lib/volleyball/database.sqlite > /dev/null
 sudo chown www-data:www-data /var/lib/volleyball/database.sqlite
-sudo systemctl start php8.3-fpm
+sudo systemctl start php8.4-fpm
 ```
 
 ## 8. Кодты `main`-ге қосу
@@ -102,7 +102,7 @@ PR тізбегі (#1 → … → #11) әр PR алдыңғысының үсті
 |-------|-------------|
 | Сайт ашылмайды | `sudo nginx -t`, `sudo systemctl status nginx`, `sudo tail /var/log/nginx/error.log` |
 | `/api/...` 500 қатесі | `sudo tail -50 /var/www/volleyball/api/storage/logs/laravel.log` |
-| `/api/...` 502 қатесі | `sudo systemctl status php8.3-fpm` |
+| `/api/...` 502 қатесі | `sudo systemctl status php8.4-fpm` |
 | Бетте ескі нұсқа | `update.sh` қайта іске қосыңыз; браузерде Ctrl+Shift+R |
 | Ойындар «басқа күнге» ауысады | `api/.env` ішіндегі `APP_TIMEZONE` дұрыс па, сосын `update.sh` |
 | `.env` өзгерткен соң әсер етпейді | Конфиг кэштелген: `update.sh` қайта іске қосыңыз |

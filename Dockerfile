@@ -19,7 +19,8 @@ COPY api/ ./
 RUN composer dump-autoload --no-dev --optimize --no-scripts
 
 # ---------- app: Laravel + PHP-FPM ----------
-FROM php:8.3-fpm-alpine AS app
+# composer.lock ішіндегі Symfony 8 пакеттері PHP 8.4.1+ талап етеді
+FROM php:8.4-fpm-alpine AS app
 RUN apk add --no-cache sqlite su-exec
 WORKDIR /var/www/html
 COPY --from=vendor /app ./

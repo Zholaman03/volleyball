@@ -14,7 +14,7 @@ frontend/   React (Vite) қосымшасы
 
 ## 1. Backend (`api/`)
 
-Талап: PHP 8.3+, Composer. Дерекқор әдепкіде SQLite (`.env.example` ішінде).
+Талап: PHP **8.4.1+** (Laravel тәуелділіктері солай талап етеді), Composer. Дерекқор әдепкіде SQLite (`.env.example` ішінде).
 
 ```bash
 cd api
