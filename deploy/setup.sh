@@ -23,17 +23,22 @@ TIMEZONE=${TIMEZONE:-Asia/Almaty}
 
 . /etc/os-release
 if [ "${VERSION_ID:-}" != "24.04" ] && [ "${FORCE:-}" != "1" ]; then
-  echo "Бұл скрипт Ubuntu 24.04 үшін жазылған (PHP 8.3 дайын пакет ретінде бар). Сізде: ${PRETTY_NAME:-белгісіз}."
-  echo "Бәрібір жалғастырғыңыз келсе: FORCE=1 орнатыңыз (PHP 8.3 өзіңіз қосуыңыз керек)."
+  echo "Бұл скрипт Ubuntu 24.04 үшін жазылған (PHP 8.4 ondrej PPA арқылы қосылады). Сізде: ${PRETTY_NAME:-белгісіз}."
+  echo "Бәрібір жалғастырғыңыз келсе: FORCE=1 орнатыңыз (PHP 8.4.1+ өзіңіз қосуыңыз керек)."
   exit 1
 fi
 
 echo "==> Пакеттер орнатылуда"
 export DEBIAN_FRONTEND=noninteractive
+# Laravel тәуелділіктері (Symfony 8) PHP 8.4.1+ талап етеді, ал Ubuntu 24.04-те әдепкіде 8.3 ғана бар
+apt-get update -y
+apt-get install -y software-properties-common
+add-apt-repository -y ppa:ondrej/php
 apt-get update -y
 apt-get install -y nginx git curl unzip ufw sqlite3 \
-  php8.3-fpm php8.3-cli php8.3-sqlite3 php8.3-mbstring php8.3-xml php8.3-curl php8.3-zip \
+  php8.4-fpm php8.4-cli php8.4-sqlite3 php8.4-mbstring php8.4-xml php8.4-curl php8.4-zip \
   composer nodejs npm certbot python3-certbot-nginx
+update-alternatives --set php /usr/bin/php8.4 || true
 
 echo "==> Желіаралық қалқан: тек SSH және 80/443"
 ufw allow OpenSSH
@@ -71,7 +76,7 @@ sed "s|__SERVER_NAME__|${DOMAIN:-_}|" "$APP_DIR/deploy/nginx.conf.template" > /e
 ln -sf /etc/nginx/sites-available/volleyball /etc/nginx/sites-enabled/volleyball
 rm -f /etc/nginx/sites-enabled/default
 nginx -t
-systemctl enable --now nginx php8.3-fpm
+systemctl enable --now nginx php8.4-fpm
 
 echo "==> Күнделікті көшірме (03:30)"
 chmod +x "$APP_DIR"/deploy/*.sh

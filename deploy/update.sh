@@ -34,6 +34,6 @@ as_app npm ci --no-audit --no-fund
 as_app env VITE_API_URL=/api npm run build
 
 echo "==> PHP-FPM қайта жүктеледі (opcache жаңару үшін)"
-systemctl reload php8.3-fpm
+systemctl reload php8.4-fpm
 
 echo "==> Дайын. Нұсқа: $(as_app git -C "$APP_DIR" log --oneline -1)"
